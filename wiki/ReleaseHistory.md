@@ -6,6 +6,7 @@ v4.2.2
 ------------------
 
 * ADDITIONS
+  - adds support for Hamid H7/H7s roasters communicating via Bluetooth
   - adds support for [Dutch Master Roasters](https://artisan-scope.org/machines/dmr/)
   - adds support for [RoastHubs](https://roasthubs.com/)
   - adds autoCHARGE/DROP and drum speed control to the [Schuilenburg](https://artisan-scope.org/machines/schuilenburg/) PLC machine setup

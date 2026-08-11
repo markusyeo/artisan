@@ -176,6 +176,7 @@ if TYPE_CHECKING:
     from artisanlib.phases_canvas import tphasescanvas # pylint: disable=unused-import
     try:
         from artisanlib.ikawa import IKAWA_BLE # pylint: disable=unused-import
+        from artisanlib.hamid import Hamid_BLE # pylint: disable=unused-import
     except Exception: # pylint: disable=broad-except
         pass
     from matplotlib.text import Annotation # type:ignore[untyped-import,unused-ignore] # pylint: disable=unused-import
@@ -1358,6 +1359,7 @@ class ApplicationWindow(QMainWindow):
     pidToggleSignal = pyqtSignal()
     notificationsSetEnabledSignal = pyqtSignal(bool)
     santokerSendMessageSignal = pyqtSignal(bytes,int)
+    hamidSendMessageSignal = pyqtSignal(str,float)
     kaleidoSendMessageSignal = pyqtSignal(str,str)
     kaleidoSendMessageAwaitSignal = pyqtSignal(str,str,int,int)
     orbiterSendMessageSignal = pyqtSignal(bytes,bytes,bytes,int)
@@ -1398,7 +1400,7 @@ class ApplicationWindow(QMainWindow):
         'seriallog', 'ser', 'modbus', 'extraMODBUStemps', 'extraMODBUStx', 's7', 'extraS7tx', 'ws', 'extraser', 'extracomport', 'extrabaudrate',
         'extrabytesize', 'extraparity', 'extrastopbits', 'extratimeout', 'hottop', 'santokerHost', 'santokerPort', 'santokerSerial', 'santokerBLE', 'santokerEventFlags', 'santoker', 'santokerR', 'lebrew_roastseeNEXT', 'thermoworksBlueDOT', 'fujipid', 'dtapid', 'pidcontrol', 'soundflag', 'recentRoasts', 'maxRecentRoasts',
         'mugmaHost','mugmaPort', 'mugma', 'mugma_default_host', 'shelly_3EMPro_host', 'shelly_PlusPlug_host',
-        'kaleido_default_host', 'kaleidoHost', 'kaleidoPort', 'kaleidoSerial', 'kaleidoPID', 'kaleido', 'kaleidoEventFlags', 'colorTrack_mean_window_size', 'colorTrack_median_window_size', 'ikawa',
+        'kaleido_default_host', 'kaleidoHost', 'kaleidoPort', 'kaleidoSerial', 'kaleidoPID', 'kaleido', 'kaleidoEventFlags', 'colorTrack_mean_window_size', 'colorTrack_median_window_size', 'ikawa', 'hamid',
         'lcdpaletteB', 'lcdpaletteF', 'extraeventsbuttonsflags', 'extraeventslabels', 'extraeventbuttoncolor', 'extraeventsactionstrings',
         'extraeventbuttonround', 'block_quantification_sampling_ticks', 'sampling_seconds_to_block_quantifiction', 'sampling_ticks_to_block_quantifiction', 'extraeventsactionslastvalue',
         'org_extradevicesettings', 'eventslidervalues', 'eventslidervisibilities', 'eventsliderKeyboardControl', 'eventsliderAlternativeLayout_default',
@@ -1791,6 +1793,9 @@ class ApplicationWindow(QMainWindow):
 
         # Ikawa BLE
         self.ikawa:'IKAWA_BLE|None' = None # noqa: UP037
+
+        # Hamid BLE
+        self.hamid:'Hamid_BLE|None' = None # noqa: UP037
 
         # create a ET control objects
         self.fujipid: FujiPID = FujiPID(self)
@@ -4127,6 +4132,7 @@ class ApplicationWindow(QMainWindow):
         self.pidToggleSignal.connect(self.pidToggle)
         self.notificationsSetEnabledSignal.connect(self.notificationsSetEnabled)
         self.santokerSendMessageSignal.connect(self.santokerSendMessage)
+        self.hamidSendMessageSignal.connect(self.hamidSendMessage)
         self.kaleidoSendMessageSignal.connect(self.kaleidoSendMessage)
         self.kaleidoSendMessageAwaitSignal.connect(self.kaleidoSendMessageAwait)
         self.orbiterSendMessageSignal.connect(self.orbiterSendMessage)
@@ -5872,7 +5878,7 @@ class ApplicationWindow(QMainWindow):
                                     self.modbus.comport = new_port
                                 else: # Fuji or HOTTOP
                                     self.ser.comport = new_port
-                    elif self.qmc.device == 142: # IKAWA
+                    elif self.qmc.device in {142, 208}: # IKAWA, Hamid
                         # we request Bluetooth permission
                         permission_status:bool|None = self.app.getBluetoothPermission(request=True)
                         if permission_status is False:
@@ -9618,6 +9624,22 @@ class ApplicationWindow(QMainWindow):
                                             bts = bytes.fromhex(target)
                                             if len(bts)>0:
                                                 self.santokerSendMessageSignal.emit(bts[0:1], int(round(fv)))
+
+                                ##  hamid(<target>[,<value>]) : sends <value> to <target>, one of fan, heater, pid (absolute 0-100 resp. PID SV),
+                                ##    fanstep, heaterstep (relative steps of size <value>), or without <value> one of
+                                ##    fanup, fandown, heaterup, heaterdown (device-sized steps), pidon, pidoff
+                                elif c.startswith('hamid'):
+                                    if self.hamid is not None:
+                                        args = c[len('hamid'):]
+                                        if args.startswith('(') and args.endswith(')'):
+                                            if ',' in args:
+                                                comma_pos = args.index(',')
+                                                target = args[1:comma_pos]
+                                                fv = float(eval(args[comma_pos+1:-1][:eval_limit])) # pylint: disable=eval-used
+                                            else:
+                                                target = args[1:-1]
+                                                fv = 0
+                                            self.hamidSendMessageSignal.emit(target.strip(), fv)
 
                                 ##  kaleido(<target>,<value>) : the <target> string indicates where <value> of type string should be written to
                                 elif c.startswith('kaleido'):
@@ -18071,6 +18093,11 @@ class ApplicationWindow(QMainWindow):
         if self.santoker is not None:
             self.santoker.send_msg(target,value)
 
+    @pyqtSlot(str,float)
+    def hamidSendMessage(self, target:str, value:float) -> None:
+        if self.hamid is not None:
+            self.hamid.send_command(target,value)
+
 
     # kaleidoSendMessage() just sends out the message to the machine without waiting for a response
     @pyqtSlot(str,str)
@@ -21662,6 +21689,10 @@ class ApplicationWindow(QMainWindow):
                 # disconnect Santoker R
                 self.santokerR.stop()
                 self.santokerR = None
+            elif self.qmc.device == 208 and self.hamid is not None:
+                # disconnect Hamid
+                self.hamid.stop_sampling()
+                self.hamid = None
             elif self.qmc.device == 175 and self.thermoworksBlueDOT is not None:
                 # disconnect BlueDOT
                 self.thermoworksBlueDOT.stop()

@@ -1017,6 +1017,8 @@ class tgraphcanvas(QObject):
                        '+MQTT 910',                  #205
                        '+MQTT 1112',                 #206
                        '+MODBUS 1112',               #207
+                       'Hamid BT/ET',                #208
+                       '+Hamid Fan/Heater',          #209
                        ]
 
         # ADD DEVICE:
@@ -1110,7 +1112,8 @@ class tgraphcanvas(QObject):
             195: (True, True), # +Yocto Meteo Pressure
             198: (True, True), # +Orbiter Sound/Drum
             199: (True, True), # +Orbiter Damper/Heater
-            200: (True, True)  # +Orbiter Air/RoR
+            200: (True, True),  # +Orbiter Air/RoR
+            209: (True, True)  # +Hamid Fan/Heater
         }
 
         # ADD DEVICE:
@@ -1184,7 +1187,8 @@ class tgraphcanvas(QObject):
             175, # Thermoworks BlueDOT
             176, # Aillio Bullet R2
             194, # +Yocto Meteo Hum/Temp
-            195  # +Yocto Meteo Pressure
+            195, # +Yocto Meteo Pressure
+            208  # Hamid BT/ET
         ]
 
 
@@ -4521,8 +4525,8 @@ class tgraphcanvas(QObject):
                             no_math_formula_defined)
             # others
             if self.extradevices[n] in {54, 90, 91, 135, 136, 140, 141, 165,
-                198, 199
-                }: # Hottop Heater/Fan, Slider 12, Slider 34, Santoker Power / Fan, Kaleido Fan/Drum, Kaleido Heater/AH, Mugma Heater/Fan, Orbiter Sound/Drum, Orbiter Damper/Heater
+                198, 199, 209
+                }: # Hottop Heater/Fan, Slider 12, Slider 34, Santoker Power / Fan, Kaleido Fan/Drum, Kaleido Heater/AH, Mugma Heater/Fan, Orbiter Sound/Drum, Orbiter Damper/Heater, Hamid Fan/Heater
                 return True
             if self.extradevices[n] == 136 and c == 0: # Santoker Drum
                 return True
@@ -13302,6 +13306,19 @@ class tgraphcanvas(QObject):
                         _log.exception(ex)
                         _, _, exc_tb = sys.exc_info()
                         self.adderror((QApplication.translate('Error Message', 'Exception:') + ' Bluetooth BLE support not available {0}').format(str(ex)),getattr(exc_tb, 'tb_lineno', '?'))
+                elif self.device == 208:
+                    try:
+                        from artisanlib.hamid import Hamid_BLE
+                        self.aw.hamid = Hamid_BLE(
+                            connected_handler=lambda : self.aw.sendmessageSignal.emit(QApplication.translate('Message', '{} connected').format('Hamid'),True,None),
+                            disconnected_handler=lambda : self.aw.sendmessageSignal.emit(QApplication.translate('Message', '{} disconnected').format('Hamid'),True,None))
+                        self.aw.hamid.setLogging(self.device_logging)
+                        self.aw.hamid.start_sampling()
+                        self.aw.sendmessageSignal.emit(QApplication.translate('Message', 'scanning for device'),True,None)
+                    except Exception as ex:  # pylint: disable=broad-except
+                        _log.exception(ex)
+                        _, _, exc_tb = sys.exc_info()
+                        self.adderror((QApplication.translate('Error Message', 'Exception:') + ' Bluetooth BLE support not available {0}').format(str(ex)),getattr(exc_tb, 'tb_lineno', '?'))
                 elif self.device == 164:
                     # connect Mugma
                     from artisanlib.mugma import Mugma
@@ -13494,6 +13511,11 @@ class tgraphcanvas(QObject):
                     except Exception as e: # pylint: disable=broad-except
                         _log.exception(e)
                     self.aw.ikawa = None
+
+                # disconnect Hamid
+                if not bool(self.aw.simulator) and self.device == 208 and self.aw.hamid is not None:
+                    self.aw.hamid.stop_sampling()
+                    self.aw.hamid = None
 
                 # disconnect Mugma
                 if not bool(self.aw.simulator) and self.device == 164 and self.aw.mugma is not None:

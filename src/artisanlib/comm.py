@@ -593,6 +593,8 @@ class serialport:
                                    self.MQTT_910,                    #205
                                    self.MQTT_1112,                   #206
                                    self.MODBUS_1112,                 #207
+                                   self.Hamid_BTET,                  #208
+                                   self.Hamid_FH,                    #209
                                    ]
         #string with the name of the program for device #27
         self.externalprogram:str = 'test.py'
@@ -2106,6 +2108,27 @@ class serialport:
         else:
             t1 = t2 = -1
         return tx,t1,t2 # time, ET (chan2), BT (chan1)
+
+    def Hamid_BTET(self) -> tuple[float,float,float]:
+        tx = self.aw.qmc.timeclock.elapsedMilli()
+        if self.aw.hamid is not None:
+            t1 = self.aw.hamid.getET()
+            t2 = self.aw.hamid.getBT()
+            if self.aw.qmc.mode == 'F':
+                t1 = fromCtoFstrict(t1)
+                t2 = fromCtoFstrict(t2)
+        else:
+            t1 = t2 = -1
+        return tx,t1,t2 # time, ET (chan2), BT (chan1)
+
+    def Hamid_FH(self) -> tuple[float,float,float]:
+        tx = self.aw.qmc.timeclock.elapsedMilli()
+        if self.aw.hamid is not None:
+            t1 = self.aw.hamid.getFan()
+            t2 = self.aw.hamid.getHeater()
+        else:
+            t1 = t2 = -1
+        return tx,t1,t2 # time, Fan (chan2), Heater (chan1)
 
     def Santoker_PF(self) -> tuple[float,float,float]:
         tx = self.aw.qmc.timeclock.elapsedMilli()

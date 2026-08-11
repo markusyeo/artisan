@@ -1,0 +1,97 @@
+[General]
+Delay=1000
+ExtraEventSamplingDelay=1000
+Oversampling=false
+roastertype_setup=Hamid H7/H7s
+roastersize_setup_default=0.3
+Colors=@Variant(\0\0\0\b\0\0\0$\0\0\0\x18\0\x61\0n\0\x61\0l\0y\0s\0i\0s\0m\0\x61\0s\0k\0\0\0\n\0\0\0\xe\0#\0\x32\0\x65\0\x32\0\x65\0\x32\0\x65\0\0\0\xe\0\x61\0u\0\x63\0\x61\0r\0\x65\0\x61\0\0\0\n\0\0\0\xe\0#\0\x37\0\x36\0\x37\0\x36\0\x37\0\x36\0\0\0\x10\0\x61\0u\0\x63\0g\0u\0i\0\x64\0\x65\0\0\0\n\0\0\0\xe\0#\0\x37\0\x66\0\x61\0\x38\0\x63\0\x39\0\0\0\x14\0\x62\0\x61\0\x63\0k\0g\0r\0o\0u\0n\0\x64\0\0\0\n\0\0\0\xe\0#\0\x32\0\x33\0\x32\0\x33\0\x32\0\x33\0\0\0\x1a\0\x62\0g\0\x65\0v\0\x65\0n\0t\0m\0\x61\0r\0k\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x39\0\x31\0\x39\0\x36\0\x39\0\x39\0\0\0\x16\0\x62\0g\0\x65\0v\0\x65\0n\0t\0t\0\x65\0x\0t\0\0\0\n\0\0\0\xe\0#\0\x66\0\x32\0\x66\0\x32\0\x66\0\x30\0\0\0\x4\0\x62\0t\0\0\0\n\0\0\0\xe\0#\0\x66\0\x66\0\x36\0\x62\0\x33\0\x35\0\0\0\f\0\x63\0\x61\0n\0v\0\x61\0s\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62\0\0\0\xe\0\x64\0\x65\0l\0t\0\x61\0\x62\0t\0\0\0\n\0\0\0\xe\0#\0\x65\0\x30\0\x33\0\x61\0\x32\0\x66\0\0\0\xe\0\x64\0\x65\0l\0t\0\x61\0\x65\0t\0\0\0\n\0\0\0\xe\0#\0\x36\0\x65\0\x37\0\x62\0\x38\0\x31\0\0\0\x4\0\x65\0t\0\0\0\n\0\0\0\xe\0#\0\x61\0\x39\0\x62\0\x32\0\x62\0\x36\0\0\0\b\0g\0r\0i\0\x64\0\0\0\n\0\0\0\xe\0#\0\x33\0\x61\0\x33\0\x61\0\x33\0\x61\0\0\0\x10\0l\0\x65\0g\0\x65\0n\0\x64\0\x62\0g\0\0\0\n\0\0\0\xe\0#\0\x32\0\x33\0\x32\0\x33\0\x32\0\x33\0\0\0\x18\0l\0\x65\0g\0\x65\0n\0\x64\0\x62\0o\0r\0\x64\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x33\0\x61\0\x33\0\x61\0\x33\0\x61\0\0\0\xe\0m\0\x61\0r\0k\0\x65\0r\0s\0\0\0\n\0\0\0\xe\0#\0\x63\0\x39\0\x63\0\x36\0\x63\0\x33\0\0\0\x10\0m\0\x65\0s\0s\0\x61\0g\0\x65\0s\0\0\0\n\0\0\0\xe\0#\0\x66\0\x32\0\x66\0\x32\0\x66\0\x30\0\0\0\f\0m\0\x65\0t\0\x62\0o\0x\0\0\0\n\0\0\0\xe\0#\0\x65\0\x30\0\x33\0\x61\0\x32\0\x66\0\0\0\xe\0m\0\x65\0t\0t\0\x65\0x\0t\0\0\0\n\0\0\0\xe\0#\0\x66\0\x32\0\x66\0\x32\0\x66\0\x30\0\0\0\n\0r\0\x65\0\x63\0t\0\x31\0\0\0\n\0\0\0\xe\0#\0\x32\0\x65\0\x32\0\x65\0\x32\0\x65\0\0\0\n\0r\0\x65\0\x63\0t\0\x32\0\0\0\n\0\0\0\xe\0#\0\x33\0\x61\0\x33\0\x61\0\x33\0\x61\0\0\0\n\0r\0\x65\0\x63\0t\0\x33\0\0\0\n\0\0\0\xe\0#\0\x32\0\x65\0\x32\0\x65\0\x32\0\x65\0\0\0\n\0r\0\x65\0\x63\0t\0\x34\0\0\0\n\0\0\0\xe\0#\0\x34\0\x36\0\x35\0\x34\0\x35\0\x63\0\0\0\n\0r\0\x65\0\x63\0t\0\x35\0\0\0\n\0\0\0\xe\0#\0\x33\0\x33\0\x33\0\x33\0\x33\0\x33\0\0\0\x1e\0s\0p\0\x65\0\x63\0i\0\x61\0l\0\x65\0v\0\x65\0n\0t\0\x62\0o\0x\0\0\0\n\0\0\0\xe\0#\0\x66\0\x66\0\x36\0\x62\0\x33\0\x35\0\0\0 \0s\0p\0\x65\0\x63\0i\0\x61\0l\0\x65\0v\0\x65\0n\0t\0t\0\x65\0x\0t\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62\0\0\0$\0s\0t\0\x61\0t\0s\0\x61\0n\0\x61\0l\0y\0s\0i\0s\0\x62\0k\0g\0n\0\x64\0\0\0\n\0\0\0\xe\0#\0\x32\0\x33\0\x32\0\x33\0\x32\0\x33\0\0\0\b\0t\0\x65\0x\0t\0\0\0\n\0\0\0\xe\0#\0\x66\0\x32\0\x66\0\x32\0\x66\0\x30\0\0\0\x12\0t\0i\0m\0\x65\0g\0u\0i\0\x64\0\x65\0\0\0\n\0\0\0\xe\0#\0\x63\0\x39\0\x63\0\x36\0\x63\0\x33\0\0\0\n\0t\0i\0t\0l\0\x65\0\0\0\n\0\0\0\xe\0#\0\x66\0\x32\0\x66\0\x32\0\x66\0\x30\0\0\0\x16\0t\0i\0t\0l\0\x65\0_\0\x66\0o\0\x63\0u\0s\0\0\0\n\0\0\0\xe\0#\0\x66\0\x66\0\x36\0\x62\0\x33\0\x35\0\0\0\x18\0t\0i\0t\0l\0\x65\0_\0h\0i\0\x64\0\x64\0\x65\0n\0\0\0\n\0\0\0\xe\0#\0\x36\0\x66\0\x36\0\x66\0\x36\0\x63\0\0\0\x14\0w\0\x61\0t\0\x65\0r\0m\0\x61\0r\0k\0s\0\0\0\n\0\0\0\xe\0#\0\x32\0\x65\0\x32\0\x65\0\x32\0\x65\0\0\0\f\0x\0l\0\x61\0\x62\0\x65\0l\0\0\0\n\0\0\0\xe\0#\0\x61\0\x39\0\x61\0\x39\0\x61\0\x36\0\0\0\x4\0x\0t\0\0\0\n\0\0\0\xe\0#\0\x63\0\x39\0\x63\0\x36\0\x63\0\x33\0\0\0\f\0y\0l\0\x61\0\x62\0\x65\0l\0\0\0\n\0\0\0\xe\0#\0\x61\0\x39\0\x61\0\x39\0\x61\0\x36\0\0\0\x4\0y\0t\0\0\0\n\0\0\0\xe\0#\0\x63\0\x39\0\x63\0\x36\0\x63\0\x33)
+LCDColors=@Variant(\0\0\0\b\0\0\0\b\0\0\0\x4\0\x62\0t\0\0\0\n\0\0\0\xe\0#\0\x32\0\x65\0\x32\0\x65\0\x32\0\x65\0\0\0\xe\0\x64\0\x65\0l\0t\0\x61\0\x62\0t\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62\0\0\0\xe\0\x64\0\x65\0l\0t\0\x61\0\x65\0t\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62\0\0\0\x4\0\x65\0t\0\0\0\n\0\0\0\xe\0#\0\x32\0\x65\0\x32\0\x65\0\x32\0\x65\0\0\0\xe\0r\0s\0t\0i\0m\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62\0\0\0 \0s\0l\0o\0w\0\x63\0o\0o\0l\0i\0n\0g\0t\0i\0m\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62\0\0\0\x4\0s\0v\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62\0\0\0\n\0t\0i\0m\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x31\0\x62\0\x31\0\x62\0\x31\0\x62)
+LEDColors=@Variant(\0\0\0\b\0\0\0\b\0\0\0\x4\0\x62\0t\0\0\0\n\0\0\0\xe\0#\0\x66\0\x66\0\x36\0\x62\0\x33\0\x35\0\0\0\xe\0\x64\0\x65\0l\0t\0\x61\0\x62\0t\0\0\0\n\0\0\0\xe\0#\0\x66\0\x66\0\x39\0\x65\0\x37\0\x62\0\0\0\xe\0\x64\0\x65\0l\0t\0\x61\0\x65\0t\0\0\0\n\0\0\0\xe\0#\0\x61\0\x39\0\x62\0\x32\0\x62\0\x36\0\0\0\x4\0\x65\0t\0\0\0\n\0\0\0\xe\0#\0\x61\0\x39\0\x62\0\x32\0\x62\0\x36\0\0\0\xe\0r\0s\0t\0i\0m\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x37\0\x66\0\x61\0\x38\0\x63\0\x39\0\0\0 \0s\0l\0o\0w\0\x63\0o\0o\0l\0i\0n\0g\0t\0i\0m\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x65\0\x30\0\x33\0\x61\0\x32\0\x66\0\0\0\x4\0s\0v\0\0\0\n\0\0\0\xe\0#\0\x63\0\x39\0\x63\0\x36\0\x63\0\x33\0\0\0\n\0t\0i\0m\0\x65\0r\0\0\0\n\0\0\0\xe\0#\0\x66\0\x32\0\x66\0\x32\0\x66\0\x30)
+ETBColor=#5c666b
+BTBColor=#a34f2a
+ETBdeltaColor=#46545c
+BTBdeltaColor=#7a3a2a
+
+[DefaultButtons]
+buttonactions=5, 0, 0, 0, 0, 0, 5, 5
+buttonactionstrings=hamid(pidon), , , , , , hamid(pidoff), "hamid(fan,100)"
+buttonvisibility=true, true, true, false, false, false, true, true
+extrabuttonactions=0, 0, 5
+extrabuttonactionstrings=, , "hamid(pid,{BTB})"
+xextrabuttonactions=0, 0
+xextrabuttonactionstrings=,
+
+[Device]
+id=208
+Controlbuttonflag=true
+PIDbuttonflag=true
+
+[ExtraDev]
+extraCurveVisibility1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x1\x1)
+extraCurveVisibility2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x1\x1)
+extraDelta1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x1\0)
+extraDelta2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x1\0)
+extraFill1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x2\0\0\0\0)
+extraFill2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x2\0\0\0\0)
+extraLCDvisibility1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x1\x1)
+extraLCDvisibility2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x1\x1)
+extradevicecolor1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\xe\0#\0\x37\0\x66\0\x61\0\x38\0\x63\0\x39)
+extradevicecolor2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\xe\0#\0\x65\0\x30\0\x33\0\x61\0\x32\0\x66)
+extradevices=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x2\0\0\0\xd1)
+extramathexpression1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\0)
+extramathexpression2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\0)
+extraname1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\x6\0\x66\0\x61\0n)
+extraname2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\f\0h\0\x65\0\x61\0t\0\x65\0r)
+
+[ExtraEventButtons]
+buttonlistmaxlen=14
+buttonsize=2
+extraeventbuttoncolor=#46545c, #46545c, #46545c, #46545c, #d7e3ec, #c4d2db, #b2c0ca, #9fafb9, #8c9da8, #7a8c97, #677a86, #546975, #425764, #2f4653, #5c3128, #5c3128, #5c3128, #5c3128, #f6d8ca, #f4c6b9, #f1b5a8, #efa396, #ec9285, #ea8074, #e76f63, #e55d51, #e24c40, #e03a2f
+extraeventbuttontextcolor=white, white, white, white, #1b1b1b, #1b1b1b, #1b1b1b, #1b1b1b, #1b1b1b, white, white, white, white, white, white, white, white, white, #1b1b1b, #1b1b1b, #1b1b1b, #1b1b1b, #1b1b1b, #1b1b1b, #1b1b1b, white, white, white
+extraeventsactions=6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+extraeventsactionstrings=hamid(fandown), hamid(fanup), "hamid(fanstep,-1)", "hamid(fanstep,1)", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", hamid(heaterdown), hamid(heaterup), "hamid(heaterstep,-1)", "hamid(heaterstep,1)", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})"
+extraeventsbuttonsflags=0, 1, 1
+extraeventsdescriptions=, , , , , , , , , , , , , , , , , , , , , , , , , , ,
+extraeventslabels=Fan -, Fan +, Fan -1, Fan +1, Fan 0, Fan 25, Fan 30, Fan 40, Fan 50, Fan 60, Fan 70, Fan 80, Fan 90, Fan 100, Heat -, Heat +, Heat -1, Heat +1, Heat 0, Heat 25, Heat 30, Heat 40, Heat 50, Heat 60, Heat 70, Heat 80, Heat 90, Heat 100
+extraeventstypes=5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+extraeventsvalues=-1.2, 1.2, -1.1, 1.1, 0, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, -1.2, 1.2, -1.1, 1.1, 0, 3.5, 4, 5, 6, 7, 8, 9, 10, 11
+extraeventsvisibility=1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+marklastbuttonpressed=false
+showextrabuttontooltips=false
+
+[Quantifiers]
+clusterEventsFlag=true
+eventquantifierSV=0, 0, 0, 0
+eventquantifieraction=1, 1, 0, 0
+quantifieractive=1, 1, 0, 0
+quantifiercoarse=0, 0, 0, 0
+quantifiermax=100, 100, 100, 100
+quantifiermin=0, 0, 0, 0
+quantifiersource=2, 3, 0, 0
+
+[Sliders]
+ModeTempSliders=C
+eventsliderAlternativeLayout=false
+eventsliderBernoulli=0, 0, 0, 0
+eventsliderKeyboardControl=true
+eventslidercoarse=0, 0, 0, 0
+eventslidersflags=1, 1, 1
+eventslidertemp=0, 0, 0, 0
+eventsliderunits=, , ,
+slideractions=11, 11, 0, 0
+slidercommands="hamid(fan,{})", "hamid(heater,{})", ,
+sliderfactors=1, 1, 1, 1
+slidermax=100, 100, 100, 100
+slidermin=0, 0, 0, 0
+slideroffsets=0, 0, 0, 0
+slidervisibilities=1, 1, 0, 0
+
+[events]
+EvalueColor=#7fa8c9, #e03a2f, #800080, #ad0427
+EvalueTextColor=#1b1b1b, #ffffff, #ffffff, #ffffff
+annotationsflag=1
+clampEvents=true
+default_etypes_set=0, 0, 0, 0, 0
+etypes=Fan, Heat, None, None, 
+eventsGraphflag=4
+eventsbuttonflag=1
