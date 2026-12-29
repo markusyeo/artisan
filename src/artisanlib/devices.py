@@ -4816,6 +4816,18 @@ class DeviceAssignmentDlg(ArtisanResizeablDialog):
                 ##########################
                 ####  DEVICE 211 is +SR900 State/Time but +DEVICE cannot be set as main device
                 ##########################
+                ##########################
+                ####  DEVICE 212 is Hamid BT/ET
+                elif meter == 'Hamid BT/ET':
+                    self.aw.qmc.device = 212
+                    message = QApplication.translate('Message','Device set to {0}').format(meter)
+                    permission_status = self.aw.app.getBluetoothPermission(request=True)
+                    if permission_status is False:
+                        artisan_warning(self, self.aw,
+                            QApplication.translate('Message','Bluetootooth access denied'))
+                ##########################
+                ####  DEVICE 213 is +Hamid Heater/Fan but +DEVICE cannot be set as main device
+                ##########################
 
                 # ADD DEVICE:
 
@@ -5046,7 +5058,9 @@ class DeviceAssignmentDlg(ArtisanResizeablDialog):
                 1, # 208
                 9, # 209
                 9, # 210
-                9  # 211
+                9, # 211
+                9, # 212
+                9  # 213
                 ]
             #init serial settings of extra devices
             for i, _ in enumerate(self.aw.qmc.extradevices):

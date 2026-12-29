@@ -4271,8 +4271,8 @@ class tgraphcanvas(QObject):
                             no_math_formula_defined)
             # others
             if self.extradevices[n] in {54, 90, 91, 135, 136, 140, 141, 165,
-                198, 199
-                }: # Hottop Heater/Fan, Slider 12, Slider 34, Santoker Power / Fan, Kaleido Fan/Drum, Kaleido Heater/AH, Mugma Heater/Fan, Orbiter Sound/Drum, Orbiter Damper/Heater
+                198, 199, 213
+                }: # Hottop Heater/Fan, Slider 12, Slider 34, Santoker Power / Fan, Kaleido Fan/Drum, Kaleido Heater/AH, Mugma Heater/Fan, Orbiter Sound/Drum, Orbiter Damper/Heater, Hamid Heater/Fan
                 return True
             if self.extradevices[n] == 136 and c == 0: # Santoker Drum
                 return True
@@ -13121,6 +13121,19 @@ class tgraphcanvas(QObject):
                         _log.exception(ex)
                         _, _, exc_tb = sys.exc_info()
                         self.adderror((QApplication.translate('Error Message', 'Exception:') + ' Bluetooth BLE support not available {0}').format(str(ex)),getattr(exc_tb, 'tb_lineno', '?'))
+                elif self.device == 212:
+                    try:
+                        from artisanlib.hamid import Hamid_BLE
+                        self.aw.hamid = Hamid_BLE(
+                            connected_handler=lambda : self.aw.sendmessageSignal.emit(QApplication.translate('Message', '{} connected').format('Hamid'),True,None),
+                            disconnected_handler=lambda : self.aw.sendmessageSignal.emit(QApplication.translate('Message', '{} disconnected').format('Hamid'),True,None))
+                        self.aw.hamid.setLogging(self.device_logging)
+                        self.aw.hamid.start_sampling()
+                        self.aw.sendmessageSignal.emit(QApplication.translate('Message', 'scanning for device'),True,None)
+                    except Exception as ex:  # pylint: disable=broad-except
+                        _log.exception(ex)
+                        _, _, exc_tb = sys.exc_info()
+                        self.adderror((QApplication.translate('Error Message', 'Exception:') + ' Bluetooth BLE support not available {0}').format(str(ex)),getattr(exc_tb, 'tb_lineno', '?'))
                 elif self.device == 164:
                     # connect Mugma
                     from artisanlib.mugma import Mugma
@@ -13334,6 +13347,12 @@ class tgraphcanvas(QObject):
                 if not bool(self.aw.simulator) and self.device == 209 and self.aw.sr900 is not None:
                     self.aw.sr900.stop_sampling(wasRecording, self.timeindex[6] != 0)
                     self.aw.sr900 = None
+
+                # disconnect Hamid
+                if not bool(self.aw.simulator) and self.device == 212 and self.aw.hamid is not None:
+                    if not self.aw.hamid.stop_sampling(wasRecording):
+                        self.adderror(QApplication.translate('Error Message', 'Hamid heater could not be turned off'))
+                    self.aw.hamid = None
 
                 # disconnect MQTT
                 if not bool(self.aw.simulator) and self.device == 201:

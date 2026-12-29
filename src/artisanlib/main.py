@@ -184,6 +184,7 @@ if TYPE_CHECKING:
         pass
     try:
         from artisanlib.sr900 import SR900_BLE # pylint: disable=unused-import
+        from artisanlib.hamid import Hamid_BLE # pylint: disable=unused-import
     except Exception: # pylint: disable=broad-except
         pass
     from matplotlib.text import Annotation # type:ignore[untyped-import,unused-ignore] # pylint: disable=unused-import
@@ -1397,6 +1398,7 @@ class ApplicationWindow(QMainWindow):
     kaleidoSendMessageAwaitSignal = pyqtSignal(str,str,int,int)
     orbiterSendMessageSignal = pyqtSignal(bytes,bytes,bytes,int)
     sr900SendMessageSignal = pyqtSignal(str,int)
+    hamidSendMessageSignal = pyqtSignal(str,float)
     lebrewSendMessageSignal = pyqtSignal(str)
     addEventSignal = pyqtSignal(int,int,bool,bool,bool)
     addRawEventSignal = pyqtSignal(int,float,int,bool,bool,bool)
@@ -1440,7 +1442,7 @@ class ApplicationWindow(QMainWindow):
         'seriallog', 'ser', 'modbus', 'extraMODBUStemps', 'extraMODBUStx', 's7', 'extraS7tx', 'ws', 'extraser', 'extracomport', 'extrabaudrate',
         'extrabytesize', 'extraparity', 'extrastopbits', 'extratimeout', 'hottop', 'santokerHost', 'santokerPort', 'santokerSerial', 'santokerBLE', 'santokerEventFlags', 'santoker', 'santokerR', 'lebrew_roastseeNEXT', 'thermoworksBlueDOT', 'fujipid', 'dtapid', 'pidcontrol', 'soundflag', 'recentRoasts', 'maxRecentRoasts',
         'mugmaHost','mugmaPort', 'mugma', 'mugma_default_host', 'shelly_3EMPro_host', 'shelly_PlusPlug_host',
-        'kaleido_default_host', 'kaleidoHost', 'kaleidoPort', 'kaleidoSerial', 'kaleidoPID', 'kaleido', 'kaleidoEventFlags', 'colorTrack_mean_window_size', 'colorTrack_median_window_size', 'ikawa', 'sr900',
+        'kaleido_default_host', 'kaleidoHost', 'kaleidoPort', 'kaleidoSerial', 'kaleidoPID', 'kaleido', 'kaleidoEventFlags', 'colorTrack_mean_window_size', 'colorTrack_median_window_size', 'ikawa', 'sr900', 'hamid',
         'lcdpaletteB', 'lcdpaletteF', 'extraeventsbuttonsflags', 'extraeventslabels', 'extraeventbuttoncolor', 'extraeventsactionstrings',
         'extraeventbuttonround', 'block_quantification_sampling_ticks', 'sampling_seconds_to_block_quantifiction', 'sampling_ticks_to_block_quantifiction', 'extraeventsactionslastvalue',
         'org_extradevicesettings', 'eventslidervalues', 'eventslidervisibilities', 'eventsliderKeyboardControl', 'eventsliderAlternativeLayout_default',
@@ -1838,6 +1840,9 @@ class ApplicationWindow(QMainWindow):
 
         # SR900 BLE
         self.sr900:'SR900_BLE|None' = None # noqa: UP037
+
+        # Hamid BLE
+        self.hamid:'Hamid_BLE|None' = None # noqa: UP037
 
         # create a ET control objects
         self.fujipid: FujiPID = FujiPID(self)
@@ -3949,6 +3954,7 @@ class ApplicationWindow(QMainWindow):
         self.kaleidoSendMessageAwaitSignal.connect(self.kaleidoSendMessageAwait)
         self.orbiterSendMessageSignal.connect(self.orbiterSendMessage)
         self.sr900SendMessageSignal.connect(self.sr900SendMessage)
+        self.hamidSendMessageSignal.connect(self.hamidSendMessage)
         self.lebrewSendMessageSignal.connect(self.lebrewSendMessage)
         self.addEventSignal.connect(self.addEventSlot, type=Qt.ConnectionType.QueuedConnection)  # Xtype: ignore[call-arg]
         self.addRawEventSignal.connect(self.addRawEventSlot, type=Qt.ConnectionType.QueuedConnection)  # Xtype: ignore[call-arg]
@@ -5817,7 +5823,7 @@ class ApplicationWindow(QMainWindow):
                                 self.modbus.comport = new_port
                             else: # Fuji or HOTTOP
                                 self.ser.comport = new_port
-                elif not no_config and self.qmc.device in {142, 209}: # IKAWA, SR900
+                elif not no_config and self.qmc.device in {142, 209, 212}: # IKAWA, SR900, Hamid
                     # we request Bluetooth permission
                     permission_status = self.app.getBluetoothPermission(request=True)
                     if permission_status is False:
@@ -8822,8 +8828,8 @@ class ApplicationWindow(QMainWindow):
                 cmd_str = cmd
                 eval_limit:int = 300 # size limit of the input string to handed over to eval()
 
-                # we add {BT}, {ET}, {t}ime substitutions for Serial/CallProgram/MODBUS/S7/Artisan/WebSocket command actions
-                if action in {1, 2, 4, 7, 15, 20, 22}:
+                # we add {BT}, {ET}, {t}ime substitutions for Serial/CallProgram/MODBUS/IO/S7/Artisan/WebSocket command actions
+                if action in {1, 2, 4, 6, 7, 15, 20, 22}:
                     BT_subst = -1.
                     ET_subst = -1.
                     timex = 0.
@@ -8854,8 +8860,8 @@ class ApplicationWindow(QMainWindow):
                         except Exception as e: # pylint: disable=broad-except
                             _log.exception(e)
                     try:
-                        if action == 22:
-                            # in JSON we have to do string substitution
+                        if action in {6, 22}:
+                            # in JSON (WebSocket Commands and the publish IO Command) we have to do string substitution
                             cmd_str = cmd_str.replace('{BT}',str(BT_subst))
                             cmd_str = cmd_str.replace('{ET}',str(ET_subst))
                             cmd_str = cmd_str.replace('{t}',str(timex))
@@ -9252,6 +9258,7 @@ class ApplicationWindow(QMainWindow):
                     ##  santoker(<target>,<value>) : the byte <target> indicates where <value> of type integer should be written to
                     ##  kaleido(<target>,<value>) : the <target> string indicates where <value> of type string should be written to
                     ##  sr900(<target>[,<value>]) : the <target> string selects the SR900 command, <value> an optional integer argument
+                    ##  hamid(<target>[,<value>]) : the <target> string selects the Hamid command, <value> an optional number argument
                     ##  orbiter(<cmd>[,<value>[,<param>]]) : <cmd>: command (1 byte in hex syntax), optional: <value> a 16bit positive number, <param> a number 0-255
                     ##  lebrew(<msg>) : sends message <msg> to the connected RoastSee NEXT device
                     ##  shellyrelay(n,b) : switches Shelly plug number <n> ON if b is true or 1, and OFF otherwise
@@ -9526,6 +9533,24 @@ class ApplicationWindow(QMainWindow):
                                                     # <value> can be a formula like "1 - _" or "1 - $"
                                                     sr900_value = round(float(eval(parts[1][:eval_limit]))) # pylint: disable=eval-used
                                                 self.sr900SendMessageSignal.emit(target, sr900_value)
+                                            except Exception as e: # pylint: disable=broad-except
+                                                _log.error(e)
+
+                                ##  hamid(<target>[,<value>]) : the <target> string selects the command, <value> an optional number argument
+                                #     targets: heater,<0-100> / fan,<0-100> / pidon / pidoff (roaster PID) /
+                                #              pid,<T> (target of the roaster PID in the temperature unit of Artisan)
+                                #     ex: hamid(heater,70) => set the heater to 70%; hamid(pid,{BTB}) => let the roaster PID follow the background BT
+                                elif c.startswith('hamid'):
+                                    if self.hamid is not None:
+                                        args = c[len('hamid'):]
+                                        if args.startswith('(') and args.endswith(')'):
+                                            parts = args[1:-1].split(',')
+                                            try:
+                                                hamid_value:float = 0
+                                                if len(parts) > 1:
+                                                    # <value> can be a formula like "1 - _" or "1 - $"
+                                                    hamid_value = float(eval(parts[1][:eval_limit])) # pylint: disable=eval-used
+                                                self.hamidSendMessageSignal.emit(parts[0].strip(), hamid_value)
                                             except Exception as e: # pylint: disable=broad-except
                                                 _log.error(e)
 
@@ -17954,6 +17979,14 @@ class ApplicationWindow(QMainWindow):
         if self.sr900 is not None:
             self.sr900.send_msg(target, value)
 
+    # hamidSendMessage() just sends out the message to the machine without waiting for a response
+    @pyqtSlot(str,float)
+    def hamidSendMessage(self, target:str, value:float) -> None:
+        if self.hamid is not None:
+            if target == 'pid' and value > 0 and self.qmc.mode == 'F':
+                value = fromFtoCstrict(value) # the roaster expects Celsius
+            self.hamid.send_msg(target, value)
+
     # lebrewSendMessage() just sends out the message to the RoastSee NEXT device without waiting for a response
     @pyqtSlot(str)
     def lebrewSendMessage(self, msg:str) -> None:
@@ -21593,6 +21626,10 @@ class ApplicationWindow(QMainWindow):
                 # disconnect Mugma
                 self.mugma.stop()
                 self.mugma = None
+            elif self.qmc.device == 212 and self.hamid is not None:
+                # disconnect Hamid
+                self.hamid.stop_sampling(self.qmc.flagstart)
+                self.hamid = None
 
         if self.qmc.flagon:
             self.qmc.ToggleMonitor()
