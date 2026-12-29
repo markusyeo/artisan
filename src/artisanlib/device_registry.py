@@ -250,6 +250,8 @@ DEVICES: Final[list[str]] = [
     'SR900 BT/ET',                #209
     '+SR900 Heater/Fan',          #210
     '+SR900 State/Time',          #211
+    'Hamid BT/ET',                #212
+    '+Hamid Heater/Fan',          #213
 ]
 
 
@@ -348,6 +350,7 @@ NON_TEMP_DEVICES : Final[dict[int,tuple[bool,bool]]] = {
             200: (True, True), # +Orbiter Air/RoR
             210: (True, True), # +SR900 Heater/Fan
             211: (True, True), # +SR900 State/Time
+            213: (True, True), # +Hamid Heater/Fan
         }
 
 # ids of (main) Phidget devices (without a + in front of their name string) as well as Phidget TMP100, HUM100 or PRE1000
@@ -419,6 +422,7 @@ NON_SERIAL_DEVICES: Final[set[int]] = PHIDGET_DEVICES.union({
     175, # Thermoworks BlueDOT
     176, # Aillio Bullet R2
     209, # SR900 BT/ET
+    212, # Hamid BT/ET
 })
 
 # ids of special devices certain input filters should not be applied

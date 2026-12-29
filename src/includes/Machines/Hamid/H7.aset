@@ -1,0 +1,144 @@
+# COPYRIGHT (C) 2010-2026 The artisan team represented by
+#   Marko Luther <marko.luther@gmx.net> (maintainer) and all contributors
+#
+# LICENSE
+# This program or module is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+[General]
+Delay=1000
+KeepON=false
+roasterheating_setup=3
+roastertype_setup=Hamid H7/H7s
+roastersize_setup=0
+roastersize_setup_default=0.3
+
+[RoC]
+DeltaBT=true
+DeltaBTlcd=true
+DeltaET=false
+DeltaETlcd=false
+
+[DefaultButtons]
+buttonactions=0, 0, 0, 0, 0, 0, 5, 0
+buttonactionstrings=, , , , , , "hamid(heater,0)",
+buttonvisibility=true, true, true, true, false, false, true, true
+extrabuttonactions=0, 0, 0
+extrabuttonactionstrings=, ,
+xextrabuttonactions=0, 0
+xextrabuttonactionstrings=,
+
+[events]
+default_etypes_set=1, 0, 0, 1, 0
+
+[Device]
+Controlbuttonflag=true
+PIDbuttonflag=true
+id=212
+
+[ExtraComm]
+extrabaudrate=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x2\0\0%\x80)
+extrabytesize=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x2\0\0\0\b)
+extracomport=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\b\0\x43\0O\0M\0\x31)
+extraparity=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\x2\0O)
+extrastopbits=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x2\0\0\0\x1)
+extratimeout=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x6?\xe0\0\0\0\0\0\0)
+
+[ExtraDev]
+extraCurveVisibility1=false, true, true, true, true, true, true, true, true, true
+extraCurveVisibility2=false, true, true, true, true, true, true, true, true, true
+extraDelta1=true, false, false, false, false, false, false, false, false, false
+extraDelta2=true, false, false, false, false, false, false, false, false, false
+extraFill1=0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+extraFill2=0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+extraLCDvisibility1=true, false, false, false, false, false, false, false, false, false
+extraLCDvisibility2=true, false, false, false, false, false, false, false, false, false
+extradevicecolor1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\x12\0#\0\x61\0\x64\0\x30\0\x34\0\x32\0\x37\0\x66\0\x66)
+extradevicecolor2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\x12\0#\0\x34\0\x33\0\x61\0\x37\0\x63\0\x66\0\x66\0\x66)
+extradevices=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\x2\0\0\0\xd5)
+extramathexpression1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\0)
+extramathexpression2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\0)
+extraname1=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\x6\0{\0\x33\0})
+extraname2=@Variant(\0\0\0\t\0\0\0\x1\0\0\0\n\0\0\0\x6\0{\0\x30\0})
+
+[ExtraEventButtons]
+buttonlistmaxlen=8
+buttonsize=1
+extraeventbuttoncolor=#ad0427, #ad0427, #ad0427, #ad0427, #43a7cf, #43a7cf, #43a7cf, #43a7cf, #ad0427, #ad0427, #ad0427, #ad0427, #ad0427, #ad0427, #ad0427, #ad0427, #43a7cf, #43a7cf, #43a7cf, #43a7cf, #43a7cf, #43a7cf, #43a7cf, #43a7cf
+extraeventbuttontextcolor=white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white, white
+extraeventsactions=6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+extraeventsactionstrings="hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(heater,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})", "hamid(fan,{})"
+extraeventsbuttonsflags=0, 1, 1
+extraeventsdescriptions=, , , , , , , , , , , , , , , , , , , , , , , 
+extraeventslabels=\\t -5, \\t -1, \\t +1, \\t +5, \\t -5, \\t -1, \\t +1, \\t +5, \\t 0%, \\t 30%, \\t 40%, \\t 50%, \\t 60%, \\t 70%, \\t 80%, \\t 90%, \\t 0%, \\t 30%, \\t 40%, \\t 50%, \\t 60%, \\t 70%, \\t 80%, \\t 100%
+extraeventstypes=8, 8, 8, 8, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0
+extraeventsvalues=-1.5, -1.1, 1.1, 1.5, -1.5, -1.1, 1.1, 1.5, 0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 11.0
+extraeventsvisibility=1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+
+[Quantifiers]
+clusterEventsFlag=false
+eventquantifierSV=1, 0, 0, 1
+eventquantifieraction=0, 0, 0, 0
+quantifieractive=1, 0, 0, 1
+quantifiercoarse=0, 0, 0, 0
+quantifiermax=100, 100, 100, 100
+quantifiermin=0, 0, 0, 0
+quantifiersource=3, 0, 0, 2
+
+[Sliders]
+eventsliderAlternativeLayout=false
+eventsliderBernoulli=0, 0, 0, 0
+eventsliderKeyboardControl=true
+eventslidercoarse=0, 0, 0, 0
+eventslidersflags=0, 1, 1
+eventslidertemp=0, 0, 0, 0
+eventsliderunits=, , ,
+slideractions=11, 0, 0, 11
+slidercommands="hamid(fan,{})", , , "hamid(heater,{})"
+sliderfactors=1, 1, 1, 1
+slidermax=100, 100, 100, 100
+slidermin=0, 0, 0, 0
+slideroffsets=0, 0, 0, 0
+slidervisibilities=1, 0, 0, 1
+
+[ArduinoPID]
+createEvents=false
+derivative_filter=0
+dutyMax=100
+dutyMin=0
+dutySteps=1
+duty_filter=0
+invertControl=false
+negativeTargetMax=100
+negativeTargetMin=0
+negativeTargetRangeLimit=false
+pidDlimit=500
+pidDsetpointWeight=1
+pidGainScheduling=false
+pidIRoC=false
+pidIRoCthreshold=30
+pidIWP=true
+pidIlimitFactor=1
+pidKd=20
+pidKi=0.01
+pidKp=15
+pidNegativeTarget=0
+pidOffDROP=true
+pidOnCHARGE=false
+pidPositiveTarget=4
+pidPsetpointWeight=1
+pidSource=1
+positiveTargetMax=100
+positiveTargetMin=0
+positiveTargetRangeLimit=false
+sv_filter=0

@@ -10,7 +10,7 @@ from artisanlib.device_registry import (DEVICES, BINARY_DEVICES, PHIDGET_DEVICES
 
 
 def test_devices_length() -> None:
-    assert len(DEVICES) == 211
+    assert len(DEVICES) == 213
 
 
 def test_device_id_is_index_plus_one() -> None:
@@ -29,6 +29,13 @@ def test_sr900_devices() -> None:
     # the roaster is reached over BLE, never over a serial port
     assert is_non_serial_device(209)
     assert not is_phidget_device(209)
+
+
+def test_hamid_devices() -> None:
+    assert get_device_name(212) == 'Hamid BT/ET'
+    assert get_device_name(213) == '+Hamid Heater/Fan'
+    # the roaster is reached over BLE, never over a serial port
+    assert is_non_serial_device(212)
 
 
 def test_get_device_name_edge_cases() -> None:

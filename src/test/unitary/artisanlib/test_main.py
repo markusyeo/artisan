@@ -3851,3 +3851,18 @@ class TestEventActionPlaceholders:
         aw = self.aw()
         ApplicationWindow.eventaction_internal(aw, 6, "publish(roaster/state,{'bt':{BT}, 'on':1})", None)
         aw.mqtt.publish.assert_called_once_with('roaster/state', {'bt': 180.5, 'on': 1}, aw.qmc.device_logging)
+
+
+class TestStopActivities:
+    """Test that quitting while the heater of a Hamid roaster could not be turned off does not go unnoticed."""
+
+    @pytest.mark.parametrize('heat_off', [True, False])
+    def test_hamid_heater_left_on(self, heat_off: bool) -> None:
+        aw = Mock(simulator=None, full_screen_mode_active=False)
+        aw.qmc = Mock(device=212, flagon=False, flagstart=True, flagsamplingthreadrunning=False)
+        hamid = aw.hamid
+        hamid.stop_sampling.return_value = heat_off
+        ApplicationWindow.stopActivities(aw)
+        hamid.stop_sampling.assert_called_once_with(True)
+        assert aw.hamid is None
+        assert aw.hamidHeaterWarning.called == (not heat_off)

@@ -614,6 +614,8 @@ class serialport:
                                    self.SR900,                       #209
                                    self.SR900_HeaterFan,             #210
                                    self.SR900_State,                 #211
+                                   self.Hamid,                       #212
+                                   self.Hamid_HeaterFan,             #213
                                    ]
         #string with the name of the program for device #27
         self.externalprogram:str = 'test.py'
@@ -2488,6 +2490,31 @@ class serialport:
             t1 = self.aw.sr900.roast_time
             t2 = self.aw.sr900.state
         return tx,t1,t2 # time, roast time (chan2), State (chan1)
+
+    def Hamid(self) -> tuple[float,float,float]:
+        tx = self.aw.qmc.timeclock.elapsedMilli()
+        t1:float = -1
+        t2:float = -1
+        if self.aw.hamid is not None:
+            self.aw.hamid.TX = tx
+            t1 = self.aw.hamid.ET
+            t2 = self.aw.hamid.BT
+            if self.aw.qmc.mode == 'F':
+                # the roaster reports in Celsius
+                t1 = fromCtoFstrict(t1)
+                t2 = fromCtoFstrict(t2)
+        return tx,t1,t2 # time, ET (chan2), BT (chan1)
+
+    def Hamid_HeaterFan(self) -> tuple[float,float,float]:
+        tx = self.aw.qmc.timeclock.elapsedMilli()
+        t1:float = -1
+        t2:float = -1
+        if self.aw.hamid is not None:
+            if self.aw.hamid.TX:
+                tx = self.aw.hamid.TX
+            t1 = self.aw.hamid.fan
+            t2 = self.aw.hamid.heater
+        return tx,t1,t2 # time, Fan (chan2), Heater (chan1)
 
     def TEVA18B(self) -> tuple[float,float,float]:
         tx = self.aw.qmc.timeclock.elapsedMilli()

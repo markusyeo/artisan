@@ -8,6 +8,7 @@ v5.0.2
 * ADDITIONS
   - adds `SRM auto`setup with autoCHARGE/autoDROP estimation for [Sivetz](https://docs.artisan.tools/desktop/machines/sivetz/) machines
   - adds support for newer [Santoker](https://docs.artisan.tools/desktop/machines/santoker/) models incl. X3 pre-heat support
+  - adds support for Hamid H7/H7s (MATCHBOX) roasters via Bluetooth including the IO Command `hamid(<target>[,<value>])`
   - adds support for the placeholders `{BT}`, `{ET}`, `{t}`, `{BTB}`, `{ETB}` and `{WEIGHTin}` in IO Commands. As for the other command actions, they are not available in slider actions and those of event buttons without an event type
 
 * CHANGES
