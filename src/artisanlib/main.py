@@ -8822,8 +8822,8 @@ class ApplicationWindow(QMainWindow):
                 cmd_str = cmd
                 eval_limit:int = 300 # size limit of the input string to handed over to eval()
 
-                # we add {BT}, {ET}, {t}ime substitutions for Serial/CallProgram/MODBUS/S7/Artisan/WebSocket command actions
-                if action in {1, 2, 4, 7, 15, 20, 22}:
+                # we add {BT}, {ET}, {t}ime substitutions for Serial/CallProgram/MODBUS/IO/S7/Artisan/WebSocket command actions
+                if action in {1, 2, 4, 6, 7, 15, 20, 22}:
                     BT_subst = -1.
                     ET_subst = -1.
                     timex = 0.
@@ -8854,8 +8854,8 @@ class ApplicationWindow(QMainWindow):
                         except Exception as e: # pylint: disable=broad-except
                             _log.exception(e)
                     try:
-                        if action == 22:
-                            # in JSON we have to do string substitution
+                        if action in {6, 22}:
+                            # in JSON (WebSocket Commands and the publish IO Command) we have to do string substitution
                             cmd_str = cmd_str.replace('{BT}',str(BT_subst))
                             cmd_str = cmd_str.replace('{ET}',str(ET_subst))
                             cmd_str = cmd_str.replace('{t}',str(timex))

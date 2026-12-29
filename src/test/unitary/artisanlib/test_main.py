@@ -3821,3 +3821,33 @@ class TestFileUtilities:
 
         # Assert
         assert result == 'clean_filename.txt'
+
+
+class TestEventActionPlaceholders:
+    """Test the substitution of placeholders in IO Commands by ApplicationWindow.eventaction_internal."""
+
+    @staticmethod
+    def aw(background: bool = True) -> Mock:
+        aw = Mock(simulator=None, lastbuttonpressed=-1, lastIOResult=None)
+        aw.qmc = Mock(weight=(250, 0, 'g'), flagstart=True, flagon=True, background=background,
+            timex=[0., 10., 20., 30.], timeindex=[1, 0, 0, 0, 0, 0, 0, 0], temp1=[0., 0., 0., 210.5], temp2=[0., 0., 0., 180.5])
+        aw.qmc.backgroundSmoothedBTat = {20.: 181.25}.get
+        aw.qmc.backgroundSmoothedETat = {20.: 211.25}.get
+        return aw
+
+    @pytest.mark.parametrize('placeholder,value', [
+        ('{BT}', 180.5), ('{ET}', 210.5), ('{BTB}', 181.25), ('{ETB}', 211.25), ('{t}', 20), ('{WEIGHTin}', 250), ('{BTB}+1', 182.25)])
+    def test_io_command(self, placeholder: str, value: float) -> None:
+        aw = self.aw()
+        ApplicationWindow.eventaction_internal(aw, 6, f'publish(roaster/target,{placeholder})', None)
+        aw.mqtt.publish.assert_called_once_with('roaster/target', value, aw.qmc.device_logging)
+
+    def test_io_command_without_background(self) -> None:
+        aw = self.aw(background=False)
+        ApplicationWindow.eventaction_internal(aw, 6, 'publish(roaster/target,{BTB})', None)
+        aw.mqtt.publish.assert_called_once_with('roaster/target', -1, aw.qmc.device_logging)
+
+    def test_io_command_keeps_other_braces(self) -> None:
+        aw = self.aw()
+        ApplicationWindow.eventaction_internal(aw, 6, "publish(roaster/state,{'bt':{BT}, 'on':1})", None)
+        aw.mqtt.publish.assert_called_once_with('roaster/state', {'bt': 180.5, 'on': 1}, aw.qmc.device_logging)
